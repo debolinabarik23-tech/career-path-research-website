@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Export Ops → Global Trade Leader | Career Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy-950:#0B1B2E;
+    --navy-800:#122A45;
+    --navy-700:#1B3B5C;
+    --paper:#F6F1E6;
+    --paper-dim:#EEE6D3;
+    --card:#FCFAF3;
+    --ink:#20201B;
+    --ink-soft:#514C3F;
+    --line:#DCD0AF;
+    --gold:#AD7B2E;
+    --gold-deep:#8A5F1F;
+    --rust:#A2412A;
+    --sage:#516E4E;
+    --cream:#F2E9D4;
+    --sky:#8FA9BE;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    color:var(--navy-950);
+    margin:0 0 .4em 0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:var(--gold-deep);}
+  p{max-width:72ch;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- top bar (mobile) ---------- */
+  .topbar{
+    display:none;
+    position:sticky;top:0;z-index:60;
+    background:var(--navy-950);color:var(--cream);
+    padding:14px 18px;align-items:center;justify-content:space-between;
+  }
+  .topbar .brand{font-family:'Fraunces',serif;font-size:1.05rem;}
+  .topbar button{
+    background:none;border:1px solid var(--sky);color:var(--cream);
+    padding:8px 12px;border-radius:var(--radius);font-size:.9rem;font-family:inherit;
+  }
+
+  /* ---------- layout ---------- */
+  .shell{display:flex;min-height:100vh;}
+  nav.toc{
+    width:262px;flex:none;background:var(--navy-950);color:var(--cream);
+    position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 0 34px 0;
+  }
+  nav.toc .toc-brand{
+    padding:0 26px 22px 26px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px;
+  }
+  nav.toc .toc-brand .kicker{color:var(--gold);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;}
+  nav.toc .toc-brand h1{color:var(--cream);font-size:1.28rem;line-height:1.25;margin-top:6px;}
+  nav.toc ol{list-style:none;margin:0;padding:10px 12px 0 12px;counter-reset:section;}
+  nav.toc li{counter-increment:section;}
+  nav.toc a{
+    display:flex;gap:10px;align-items:baseline;text-decoration:none;color:#C9D2DB;
+    padding:7px 12px;border-radius:var(--radius);font-size:.86rem;
+  }
+  nav.toc a::before{
+    content:counter(section, decimal-leading-zero);
+    font-family:'Fraunces',serif;color:var(--gold);font-size:.78rem;flex:none;width:1.6em;
+  }
+  nav.toc a:hover,nav.toc a.active{background:rgba(255,255,255,.08);color:#fff;}
+
+  main{flex:1;min-width:0;}
+  section{padding:74px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .eyebrow{
+    color:var(--gold-deep);font-weight:600;font-size:.82rem;margin-bottom:8px;
+  }
+  .lede{color:var(--ink-soft);font-size:1.08rem;max-width:66ch;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--navy-950);color:var(--cream);padding:88px 0 60px 0;border-bottom:none;
+  }
+  .hero .kicker{color:var(--gold);font-weight:600;letter-spacing:.04em;font-size:.85rem;text-transform:uppercase;}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.08;margin:14px 0 20px 0;max-width:15ch;}
+  .hero p.sub{color:#CBD5DF;font-size:1.15rem;max-width:58ch;}
+  .hero .field-summary{
+    margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);overflow:hidden;
+  }
+  .field-summary .cell{background:var(--navy-800);padding:18px 20px;}
+  .field-summary .cell .k{color:var(--gold);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;}
+  .field-summary .cell .v{color:#fff;font-size:.95rem;margin-top:6px;}
+
+  /* route map */
+  .routemap{margin-top:56px;}
+  .routemap svg{width:100%;height:auto;display:block;}
+  .routemap .stop-label{fill:#CBD5DF;font-family:'Source Sans 3',sans-serif;font-size:12.5px;}
+  .routemap .stop-label.now{fill:var(--gold);font-weight:600;}
+  .routemap .stop-sub{fill:#8497A6;font-family:'Source Sans 3',sans-serif;font-size:10.5px;}
+
+  /* ---------- generic components ---------- */
+  .grid{display:grid;gap:20px;}
+  .grid.cols-2{grid-template-columns:1fr 1fr;}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;
+  }
+  .card h3{font-size:1.15rem;}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:.93rem;}
+  thead th{
+    text-align:left;background:var(--navy-950);color:var(--cream);padding:11px 16px;font-weight:600;
+    font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;
+  }
+  tbody td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;}
+  tbody tr:nth-child(even){background:var(--paper-dim);}
+  .tag{
+    display:inline-block;padding:2px 10px;border-radius:20px;font-size:.72rem;font-weight:600;color:#fff;white-space:nowrap;
+  }
+  .tag--must{background:var(--rust);}
+  .tag--high{background:var(--gold-deep);}
+  .tag--good{background:var(--sage);}
+  .tag--optional{background:#7C7259;}
+  .tag--skip{background:#9C9284;}
+  .stamp{
+    display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--gold-deep);color:var(--gold-deep);
+    border-radius:20px;padding:3px 12px;font-size:.76rem;font-weight:600;letter-spacing:.02em;
+  }
+  ul.plain{padding-left:1.1em;margin:.6em 0;}
+  ul.plain li{margin:.35em 0;}
+  .note{
+    border-left:3px solid var(--gold-deep);background:var(--paper-dim);padding:14px 18px;border-radius:0 var(--radius) var(--radius) 0;
+    font-size:.94rem;color:var(--ink-soft);margin:18px 0;
+  }
+  .section-head{margin-bottom:34px;}
+
+  /* rank pills for path comparison */
+  .rankbadge{
+    font-family:'Fraunces',serif;font-size:1.5rem;color:var(--navy-950);background:var(--cream);
+    width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:2px solid var(--gold-deep);flex:none;
+  }
+  .path-row{display:flex;gap:18px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);}
+  .path-row:first-child{border-top:none;}
+  .path-row .txt h4{margin-bottom:4px;font-size:1.02rem;}
+  .path-row .txt p{margin:0;color:var(--ink-soft);font-size:.92rem;}
+
+  /* skill accordion */
+  .accordion .acc-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:10px;overflow:hidden;}
+  .accordion .acc-item.open{border-color:var(--gold-deep);}
+  .acc-head{
+    width:100%;text-align:left;background:none;border:none;padding:16px 20px;font-family:'Fraunces',serif;
+    font-size:1.02rem;color:var(--navy-950);display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  }
+  .acc-head .letter{color:var(--gold-deep);margin-right:10px;font-size:.9em;}
+  .acc-head .plus{font-family:'Source Sans 3',sans-serif;font-size:1.3rem;color:var(--gold-deep);transition:transform .2s ease;}
+  .acc-item.open .plus{transform:rotate(45deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .28s ease;}
+  .acc-item.open .acc-body{max-height:2400px;}
+  .acc-body-inner{padding:0 20px 20px 20px;font-size:.94rem;color:var(--ink-soft);}
+  .acc-body-inner table{font-size:.88rem;}
+
+  /* timeline (12-month) */
+  .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative;margin-top:20px;}
+  .timeline::before{
+    content:"";position:absolute;top:26px;left:0;right:0;height:2px;background:var(--line);z-index:0;
+  }
+  .tl-card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+  .tl-dot{
+    width:14px;height:14px;border-radius:50%;background:var(--gold-deep);border:3px solid var(--paper);
+    margin:0 auto 12px auto;box-shadow:0 0 0 1px var(--gold-deep);
+  }
+  .tl-card .months{font-family:'Fraunces',serif;font-size:.95rem;color:var(--navy-950);text-align:center;margin-bottom:6px;}
+  .tl-card h4{font-size:.86rem;text-align:center;min-height:2.6em;margin-bottom:8px;}
+  .tl-card p{font-size:.8rem;color:var(--ink-soft);margin:6px 0;}
+  .tl-card .hrs{text-align:center;font-size:.76rem;color:var(--gold-deep);font-weight:600;margin-top:8px;}
+
+  /* 2-5yr plan */
+  .yearplan{display:flex;flex-direction:column;gap:0;}
+  .yearblock{display:grid;grid-template-columns:120px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--line);}
+  .yearblock:first-child{border-top:none;}
+  .yearblock .yr{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--gold-deep);}
+
+  /* project cards */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;}
+  .proj .pnum{font-family:'Fraunces',serif;color:var(--gold-deep);font-size:.85rem;}
+  .proj h4{font-size:1rem;margin:4px 0 8px 0;}
+  .proj dl{margin:8px 0 0 0;font-size:.86rem;}
+  .proj dt{color:var(--gold-deep);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.03em;margin-top:8px;}
+  .proj dd{margin:2px 0 0 0;color:var(--ink-soft);}
+  .proj .bullet-quote{font-style:italic;color:var(--ink);}
+
+  /* CV before/after */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .compare .box{padding:22px;border-radius:var(--radius);}
+  .compare .weak{background:#F1E3DC;border:1px solid #DDBBA9;}
+  .compare .strong{background:#E8EEDF;border:1px solid #C3D3AE;}
+  .compare .label{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:10px;}
+  .compare .weak .label{color:var(--rust);}
+  .compare .strong .label{color:var(--sage);}
+
+  /* chart */
+  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+  canvas{max-width:100%;}
+
+  /* checklist for mistakes */
+  .mistakes{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+  .mistakes .m-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);}
+  .mistakes .m-item:nth-child(1),.mistakes .m-item:nth-child(2){border-top:none;}
+  .mistakes .m-item .x{
+    flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--rust);color:var(--rust);
+    display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;
+  }
+  .mistakes .m-item p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+  /* final priority matrix legend */
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;}
+  .legend .li{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-soft);}
+  .legend .dot{width:10px;height:10px;border-radius:50%;}
+
+  /* Q&A plan */
+  .qa{border-top:1px solid var(--line);}
+  .qa-row{display:grid;grid-template-columns:250px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .qa-row .q{font-family:'Fraunces',serif;font-size:1rem;color:var(--navy-950);}
+  .qa-row .a{color:var(--ink-soft);font-size:.94rem;}
+
+  .bottom-line{
+    background:var(--navy-950);color:var(--cream);padding:34px 34px;border-radius:var(--radius);margin-top:30px;
+  }
+  .bottom-line .eyebrow{color:var(--gold);}
+  .bottom-line p{color:#E4E9EE;max-width:80ch;font-size:1.02rem;}
+
+  footer{
+    background:var(--navy-950);color:#93A2AF;padding:34px 0;text-align:center;font-size:.82rem;
+  }
+  footer a{color:var(--sky);}
+
+  @media (max-width:1000px){
+    .topbar{display:flex;}
+    nav.toc{
+      position:fixed;left:-280px;top:0;bottom:0;transition:left .25s ease;z-index:70;box-shadow:4px 0 24px rgba(0,0,0,.3);
+    }
+    nav.toc.open{left:0;}
+    .grid.cols-2,.grid.cols-3,.compare,.proj-grid,.mistakes{grid-template-columns:1fr;}
+    .field-summary{grid-template-columns:1fr 1fr;}
+    .timeline{grid-template-columns:repeat(3,1fr);}
+    .timeline::before{display:none;}
+    .qa-row{grid-template-columns:1fr;}
+    .yearblock{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+    section{padding:52px 0;}
+  }
+  @media (max-width:560px){
+    .timeline{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">Career Roadmap</span>
+  <button id="navToggle">Contents ☰</button>
+</div>
+
+<div class="shell">
+  <nav class="toc" id="tocNav">
+    <div class="toc-brand">
+      <div class="kicker">Confidential · Personal Career Planning</div>
+      <h1>Export Ops → Global Trade Leader</h1>
+    </div>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#profile">Where You Stand</a></li>
+      <li><a href="#paths">Six Career Paths</a></li>
+      <li><a href="#recommended">Recommended Route</a></li>
+      <li><a href="#skills">Skill Framework</a></li>
+      <li><a href="#certs">Certification Strategy</a></li>
+      <li><a href="#free-resources">Free & Official Resources</a></li>
+      <li><a href="#coursera">Coursera Picks</a></li>
+      <li><a href="#youtube">YouTube Channels</a></li>
+      <li><a href="#projects">Project Portfolio</a></li>
+      <li><a href="#roadmap12">12-Month Roadmap</a></li>
+      <li><a href="#plan25">2–5 Year Plan</a></li>
+      <li><a href="#remote">Remote from India</a></li>
+      <li><a href="#titles">Job Titles to Target</a></li>
+      <li><a href="#cv">CV & LinkedIn</a></li>
+      <li><a href="#salary">Salary Data</a></li>
+      <li><a href="#mistakes">Mistakes to Avoid</a></li>
+      <li><a href="#matrix">Priority Matrix</a></li>
+      <li><a href="#plan">The One Plan</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- ============ HERO / OVERVIEW ============ -->
+    <section class="hero" id="overview">
+      <div class="wrap">
+        <div class="kicker">A research-based, prioritized 1–5 year roadmap</div>
+        <h1>From Export Operations Manager to Global Trade &amp; Supply Chain Leader</h1>
+        <p class="sub">Built for a professional with ~5 years of U.S.-market export operations experience, working from India for a U.S.-based company — order-to-cash, export documentation, freight coordination, and direct U.S. customer communication.</p>
+
+        <div class="field-summary">
+          <div class="cell"><div class="k">Current Role</div><div class="v">Export Operations Manager</div></div>
+          <div class="cell"><div class="k">Experience</div><div class="v">~5 years, U.S.-market focused, based in India</div></div>
+          <div class="cell"><div class="k">Primary Goal</div><div class="v">Move from execution to management/strategy; reach senior-management or Director level</div></div>
+          <div class="cell"><div class="k">Method</div><div class="v">5–10 hrs/week · sequenced skills · real projects before certificates</div></div>
+        </div>
+
+        <div class="routemap">
+          <svg viewBox="0 0 1180 170" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="90" x2="1140" y2="90" stroke="#33506F" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <!-- stops -->
+            <g>
+              <circle cx="60" cy="90" r="7" fill="#AD7B2E"/>
+              <text x="60" y="60" text-anchor="middle" class="stop-label now">You are here</text>
+              <text x="60" y="118" text-anchor="middle" class="stop-sub">Export Ops Manager</text>
+              <text x="60" y="132" text-anchor="middle" class="stop-sub">Year 0</text>
+            </g>
+            <g>
+              <circle cx="290" cy="90" r="6" fill="#8FA9BE"/>
+              <text x="290" y="60" text-anchor="middle" class="stop-label">Global Trade Specialist</text>
+              <text x="290" y="118" text-anchor="middle" class="stop-sub">Compliance + Power BI + Incoterms</text>
+              <text x="290" y="132" text-anchor="middle" class="stop-sub">~Year 1</text>
+            </g>
+            <g>
+              <circle cx="530" cy="90" r="6" fill="#8FA9BE"/>
+              <text x="530" y="60" text-anchor="middle" class="stop-label">Trade Compliance / SCM Manager</text>
+              <text x="530" y="118" text-anchor="middle" class="stop-sub">CPIM/CSCP + KPI ownership</text>
+              <text x="530" y="132" text-anchor="middle" class="stop-sub">~Year 3</text>
+            </g>
+            <g>
+              <circle cx="790" cy="90" r="6" fill="#8FA9BE"/>
+              <text x="790" y="60" text-anchor="middle" class="stop-label">Senior Global Trade / Supply Chain Manager</text>
+              <text x="790" y="118" text-anchor="middle" class="stop-sub">Team &amp; budget-adjacent scope</text>
+              <text x="790" y="132" text-anchor="middle" class="stop-sub">~Year 5</text>
+            </g>
+            <g>
+              <circle cx="1080" cy="90" r="7" fill="#AD7B2E"/>
+              <text x="1080" y="60" text-anchor="middle" class="stop-label now">Director / Head, Global Trade</text>
+              <text x="1080" y="118" text-anchor="middle" class="stop-sub">P&amp;L / team ownership demonstrated</text>
+              <text x="1080" y="132" text-anchor="middle" class="stop-sub">Year 7–10</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXEC SUMMARY + PROFILE / GAP ============ -->
+    <section id="profile">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Executive Summary &amp; Gap Analysis</div>
+          <h2>Your five years are an asset, not a plateau</h2>
+          <p class="lede">Most India-based "export executives" only handle documentation. Owning the full order-to-cash cycle for a U.S. principal — including direct customer communication — is genuinely uncommon leverage. But it has a ceiling until three layers are added on top of it.</p>
+        </div>
+
+        <div class="grid cols-3" style="margin-bottom:34px;">
+          <div class="card">
+            <h3>1. Compliance</h3>
+            <p style="font-size:.92rem;color:var(--ink-soft);">EAR/BIS knowledge, denied-party screening, classification — operations experience alone doesn't teach this, and compliance ownership is one of the fastest routes to a management title.</p>
+          </div>
+          <div class="card">
+            <h3>2. Data &amp; Systems</h3>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Advanced Excel, Power BI, and ERP/SAP fluency turn a documentation processor into someone who can run and improve a function.</p>
+          </div>
+          <div class="card">
+            <h3>3. Commercial &amp; Leadership</h3>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Pricing, margin, negotiation, and people management are what actually get someone promoted into management.</p>
+          </div>
+        </div>
+
+        <div class="note">Recommended primary track: <strong>Path A — Global Trade / Export Compliance</strong>, with Supply Chain Analytics (Path E) layered in during year two. Full comparison in the next section.</div>
+
+        <h3 style="margin-top:44px;">What you should <em>not</em> do</h3>
+        <ul class="plain" style="color:var(--ink-soft);">
+          <li>Collect certificates before building anything demonstrable — a certificate with no project behind it barely moves a resume.</li>
+          <li>Try to learn SAP GTS, Power BI, Six Sigma, and PMP simultaneously — sequencing beats breadth.</li>
+          <li>Assume more years in the same documentation-heavy role will trigger a promotion on its own — it usually plateaus around the same band.</li>
+          <li>Chase a U.S. base-salary number as an India-based remote employee — compensation is realistically localized.</li>
+        </ul>
+
+        <h3 style="margin-top:44px;">Gaps that typically block promotion</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:22%;">Gap area</th><th>Why it blocks progression</th></tr></thead>
+            <tbody>
+              <tr><td>Export compliance</td><td>Operations people process shipments; they rarely own classification, screening, or licensing decisions.</td></tr>
+              <tr><td>Data / systems fluency</td><td>Handling orders manually in Excel/email is execution. Building the dashboard that explains <em>why</em> fill rate dropped is a management-track skill.</td></tr>
+              <tr><td>ERP / SAP exposure</td><td>Most mid-size and large U.S. companies run SAP or similar ERP for order-to-cash and trade compliance (SAP GTS).</td></tr>
+              <tr><td>Finance / commercial literacy</td><td>Managers are expected to talk margin, landed cost, and pricing impact — not just documentation accuracy.</td></tr>
+              <tr><td>People &amp; process leadership</td><td>Directing others, owning a KPI, running continuous improvement — built deliberately, usually starting with a small team or cross-functional project.</td></tr>
+              <tr><td>Executive communication</td><td>Writing a clean shipment update is different from presenting a quarterly trade-compliance risk summary to a VP.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:44px;">The transition mechanism: executor → owner</h3>
+        <ul class="plain" style="color:var(--ink-soft);">
+          <li><strong>Own a metric, not just a task.</strong> Volunteer to own OTIF, documentation error rate, or freight cost per shipment, and report on it monthly.</li>
+          <li><strong>Build one system others rely on.</strong> A KPI dashboard, an SOP library, or an automated report a manager checks weekly.</li>
+          <li><strong>Take on compliance ownership.</strong> Becoming the ECCN/EAR/denied-party screening person for your product line gives authority beyond your title.</li>
+          <li><strong>Ask for cross-functional exposure.</strong> Sit in on pricing, forecasting, or S&amp;OP conversations — this is where strategic vocabulary is learned.</li>
+          <li><strong>Change the job title on paper, not just the skill.</strong> Skills alone rarely relabel a title automatically.</li>
+        </ul>
+
+        <h3 style="margin-top:44px;">Skill ROI: what's worth your time</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Skill</th><th>ROI</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>U.S. export compliance (EAR/BIS/screening)</td><td><span class="tag tag--must">Very High</span></td><td>Directly unlocks Trade Compliance and Global Trade titles; scarce combined with operations depth.</td></tr>
+              <tr><td>Power BI / data analytics</td><td><span class="tag tag--must">Very High</span></td><td>Every analytics, planning, or transformation role now expects this; highly transferable.</td></tr>
+              <tr><td>ERP functional knowledge (SAP SD/GTS)</td><td><span class="tag tag--high">High</span></td><td>Gatekeeper skill for mid-large company roles; directly monetizable.</td></tr>
+              <tr><td>Supply chain fundamentals (planning, S&amp;OP, inventory)</td><td><span class="tag tag--high">High</span></td><td>Needed to move beyond "export" into broader supply chain/ops leadership.</td></tr>
+              <tr><td>Finance / pricing literacy</td><td><span class="tag tag--high">High</span></td><td>Required vocabulary for any management conversation; low time cost.</td></tr>
+              <tr><td>Negotiation &amp; leadership</td><td><span class="tag tag--high">High (compounding)</span></td><td>Low near-term resume signal, but the real multiplier once in management.</td></tr>
+              <tr><td>Advanced Excel (beyond basics)</td><td><span class="tag tag--good">Medium–High</span></td><td>Necessary floor skill, but alone no longer differentiates a 5-year professional.</td></tr>
+              <tr><td>Generic "export executive" certificates</td><td><span class="tag tag--skip">Low</span></td><td>Rarely recognized by employers; time better spent on ASCM/ICC/Microsoft credentials.</td></tr>
+              <tr><td>Deep coding / full Python development</td><td><span class="tag tag--skip">Low for this path</span></td><td>Basic SQL/Python-for-automation is useful; becoming a developer is not the goal.</td></tr>
+              <tr><td>Chasing every ASCM credential at once</td><td><span class="tag tag--skip">Low (sequencing)</span></td><td>One well-chosen credential, applied, beats three collected in a row.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIX PATHS ============ -->
+    <section id="paths">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 3</div>
+          <h2>Six realistic career paths</h2>
+          <p class="lede">Each evaluated on fit, required skills, difficulty of transition, long-term ceiling, and remote/U.S. compatibility.</p>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <span class="stamp">Path A</span>
+            <h3 style="margin-top:12px;">Global Trade / Export Compliance</h3>
+            <p style="font-size:.88rem;color:var(--gold-deep);margin:0 0 10px 0;">Export Ops Mgr → Sr. Export/Trade Ops → Global Trade Specialist → Global Trade Compliance Manager → Sr. Global Trade Manager → Director/Head of Global Trade</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Owning classification (ECCN/HTS), licensing, denied-party screening, sanctions/OFAC exposure, and audit readiness. <strong>Best fit</strong> — builds directly on documentation/shipment depth.</p>
+          </div>
+          <div class="card">
+            <span class="stamp">Path B</span>
+            <h3 style="margin-top:12px;">Supply Chain Management</h3>
+            <p style="font-size:.88rem;color:var(--gold-deep);margin:0 0 10px 0;">Export Ops Mgr → International Logistics Mgr → Supply Chain Manager → Sr. Supply Chain Manager → Director of Supply Chain → Head of Supply Chain</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Broader end-to-end ownership: demand/supply planning, procurement, inventory, S&amp;OP. Strong long-term fit but a wider gap to close.</p>
+          </div>
+          <div class="card">
+            <span class="stamp">Path C</span>
+            <h3 style="margin-top:12px;">Global Logistics</h3>
+            <p style="font-size:.88rem;color:var(--gold-deep);margin:0 0 10px 0;">Export Ops Mgr → Logistics Manager → Global Logistics Manager → Sr. Logistics Manager → Director, Global Logistics → VP/Head of Supply Chain</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Ocean/air/road freight strategy, carrier and 3PL/4PL management, network design. Closest natural extension of freight-forwarder experience.</p>
+          </div>
+          <div class="card">
+            <span class="stamp">Path D</span>
+            <h3 style="margin-top:12px;">Operations Management</h3>
+            <p style="font-size:.88rem;color:var(--gold-deep);margin:0 0 10px 0;">Export Ops Mgr → Operations Manager → Sr. Operations Manager → Operations Director → Head of Operations</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Generalist operations leadership. <strong>Weakest fit</strong> of the six — requires giving up the trade/export specialization that differentiates you.</p>
+          </div>
+          <div class="card">
+            <span class="stamp">Path E</span>
+            <h3 style="margin-top:12px;">Supply Chain Analytics</h3>
+            <p style="font-size:.88rem;color:var(--gold-deep);margin:0 0 10px 0;">Export Ops → Supply Chain Analyst → Sr. Supply Chain Analyst → Supply Chain Analytics Manager → Transformation Manager</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Dashboards, forecasting, data-driven recommendations. Strong as a <strong>secondary</strong> skill layered onto Path A or B — weak as a sole first move.</p>
+          </div>
+          <div class="card">
+            <span class="stamp">Path F</span>
+            <h3 style="margin-top:12px;">Global Trade Technology / SAP GTS</h3>
+            <p style="font-size:.88rem;color:var(--gold-deep);margin:0 0 10px 0;">Export Ops → Trade Operations Specialist → Global Trade Systems Specialist → SAP GTS Specialist → Global Trade Technology Manager</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Configuring the systems that automate compliance and customs. Strong niche fit combining Path A's knowledge with ERP skill; smaller, well-paid niche.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:44px;">Ranking: salary + growth + remote fit + demand + future-proofing</h3>
+        <div>
+          <div class="path-row"><div class="rankbadge">1</div><div class="txt"><h4>Path A — Global Trade / Export Compliance</h4><p>Best overall combination: strongest fit with existing experience, strong demand, good remote potential, faster time-to-management than Path B.</p></div></div>
+          <div class="path-row"><div class="rankbadge">2</div><div class="txt"><h4>Path B — Supply Chain Management</h4><p>Highest long-term ceiling and broadest demand, but slower and requires the widest new-skill acquisition.</p></div></div>
+          <div class="path-row"><div class="rankbadge">3</div><div class="txt"><h4>Path E — Supply Chain Analytics (add-on, not standalone)</h4><p>Best future-proofing and remote compatibility; strongest when combined with A or B.</p></div></div>
+          <div class="path-row"><div class="rankbadge">4</div><div class="txt"><h4>Path C — Global Logistics</h4><p>Most natural short-term transition; slightly lower long-term ceiling than A/B.</p></div></div>
+          <div class="path-row"><div class="rankbadge">5</div><div class="txt"><h4>Path F — Global Trade Technology / SAP GTS</h4><p>Highest niche pay but hardest and slowest entry; best pursued in year 3–4 after Path A is established.</p></div></div>
+          <div class="path-row"><div class="rankbadge">6</div><div class="txt"><h4>Path D — Operations Management</h4><p>Weakest fit; dilutes your specialization and competes in the most crowded generalist pool.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECOMMENDED PATH ============ -->
+    <section id="recommended" style="background:var(--paper-dim);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 4</div>
+          <h2>The recommended route</h2>
+        </div>
+        <div class="grid cols-3">
+          <div class="card" style="border-top:4px solid var(--rust);">
+            <span class="stamp" style="border-color:var(--rust);color:var(--rust);">Primary</span>
+            <h3 style="margin-top:12px;">Path A — Global Trade / Export Compliance</h3>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Directly monetizes existing U.S. export operations depth, requires the smallest skill gap among the high-ceiling paths, and is realistically performable remote/hybrid from India.</p>
+          </div>
+          <div class="card" style="border-top:4px solid var(--gold-deep);">
+            <span class="stamp">Secondary, compounding</span>
+            <h3 style="margin-top:12px;">Path E → Path B</h3>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Layer Supply Chain Analytics skills on top, then broaden into full Supply Chain Management from year 2–3 — becoming a rare "trade compliance + data-literate" hybrid first.</p>
+          </div>
+          <div class="card" style="border-top:4px solid var(--sage);">
+            <span class="stamp" style="border-color:var(--sage);color:var(--sage);">Optional, late-stage</span>
+            <h3 style="margin-top:12px;">Path F — Year 3–5</h3>
+            <p style="font-size:.92rem;color:var(--ink-soft);">SAP GTS / global trade technology becomes realistic once compliance depth plus one live ERP/GTS project exist — a high-paying niche rather than a hard entry point.</p>
+          </div>
+        </div>
+        <div class="note">Why not Path D or Path C as the primary track? Path C is a reasonable fallback if trade-compliance roles are scarce in a given hiring cycle, since it reuses almost the same experience. Path D is not recommended first: it discards your main differentiator in exchange for competing as a generalist against a much larger candidate pool.</div>
+      </div>
+    </section>
+
+    <!-- ============ SKILL FRAMEWORK ============ -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 5</div>
+          <h2>The complete skill framework</h2>
+          <p class="lede">Every relevant skill area, mapped from your likely current level to the target level. Click a topic to expand.</p>
+        </div>
+
+        <div class="accordion" id="accordion">
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">A/B</span>U.S. Export Operations &amp; Export Compliance</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="table-wrap"><table>
+                <thead><tr><th>Topic</th><th>Your likely current level</th><th>Target level</th></tr></thead>
+                <tbody>
+                  <tr><td>Order-to-cash, documentation</td><td>Already strong</td><td>Operational</td></tr>
+                  <tr><td>Incoterms 2020 practical use</td><td>Intermediate — sharpen terminology</td><td>Operational</td></tr>
+                  <tr><td>EAR structure, BIS role, Commerce Country Chart</td><td>Beginner → must build</td><td>Intermediate</td></tr>
+                  <tr><td>ECCN vs. EAR99 classification logic</td><td>Beginner → must build</td><td>Intermediate</td></tr>
+                  <tr><td>License exceptions, export licenses</td><td>Beginner → must build</td><td>Advanced</td></tr>
+                  <tr><td>Restricted/denied-party screening, red flags</td><td>Beginner → must build</td><td>Intermediate/Advanced</td></tr>
+                  <tr><td>OFAC sanctions &amp; embargoes basics</td><td>Beginner → must build</td><td>Intermediate</td></tr>
+                  <tr><td>ITAR awareness</td><td>Awareness-level is enough (unless defense)</td><td>Advanced</td></tr>
+                  <tr><td>Deemed exports, reexports, routed transactions</td><td>Beginner → must build</td><td>Advanced</td></tr>
+                  <tr><td>USPPI / FPPI roles, Power of Attorney</td><td>Intermediate — close to existing knowledge</td><td>Operational/Intermediate</td></tr>
+                  <tr><td>Recordkeeping, audits, voluntary self-disclosures</td><td>Beginner → must build</td><td>Management</td></tr>
+                  <tr><td>Export Compliance Program design, risk assessment</td><td>Not yet started</td><td>Management/Director</td></tr>
+                </tbody>
+              </table></div>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">C</span>AES / EEI / ACE</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>An experienced export manager should know what EEI is, when filing is required, USPPI/FPPI roles in routed transactions, how to read an ITN, and common filing errors. A Global Trade Compliance Manager must additionally know post-departure filing programs, correction procedures, compliance reporting patterns across a shipper portfolio, and how AES data feeds BIS/CBP enforcement.</p>
+              <p><strong>ACE AESDirect</strong> is the free, official filing tool and the best way to build hands-on familiarity.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">D</span>Classification — HTS / Schedule B / ECCN / EAR99</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="table-wrap"><table>
+                <thead><tr><th>Term</th><th>When it applies</th></tr></thead>
+                <tbody>
+                  <tr><td>Schedule B</td><td>U.S. export statistical classification (Census Bureau) — used for AES/EEI filing</td></tr>
+                  <tr><td>HTS</td><td>Used mainly for U.S. imports and destination-country import duty</td></tr>
+                  <tr><td>ECCN</td><td>Determines EAR licensing requirements based on the Commerce Control List</td></tr>
+                  <tr><td>EAR99</td><td>Default classification for items not on the CCL — still subject to end-use/embargo restrictions</td></tr>
+                </tbody>
+              </table></div>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">E</span>Incoterms 2020</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Export clearance is always the seller's responsibility in all 11 rules; import clearance responsibility varies as shown.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Term</th><th>Risk transfers at</th><th>Freight</th><th>Note</th></tr></thead>
+                <tbody>
+                  <tr><td>EXW</td><td>Seller's door</td><td>Buyer arranges</td><td>Minimum seller obligation</td></tr>
+                  <tr><td>FCA</td><td>Named place</td><td>Buyer (or seller to carrier)</td><td>Most flexible, multimodal</td></tr>
+                  <tr><td>FOB</td><td>On board vessel</td><td>Buyer arranges</td><td>Sea/inland waterway only</td></tr>
+                  <tr><td>CFR</td><td>On board</td><td>Seller pays freight, no insurance</td><td>Sea/inland waterway only</td></tr>
+                  <tr><td>CIF</td><td>On board</td><td>Seller pays freight + min. insurance</td><td>Sea/inland waterway only</td></tr>
+                  <tr><td>CPT</td><td>To carrier</td><td>Seller pays to destination</td><td>Any mode</td></tr>
+                  <tr><td>CIP</td><td>To carrier</td><td>Seller pays + higher insurance</td><td>Any mode</td></tr>
+                  <tr><td>DAP</td><td>At destination, unloading-ready</td><td>Seller arranges</td><td>Buyer clears import</td></tr>
+                  <tr><td>DPU</td><td>Unloaded at destination</td><td>Seller arranges</td><td>Only rule requiring seller to unload</td></tr>
+                  <tr><td>DDP</td><td>Import cleared, duty paid</td><td>Seller arranges</td><td>Maximum seller obligation</td></tr>
+                </tbody>
+              </table></div>
+              <div class="note">Worth an ICC certificate? Yes — as a fast, cheap credibility signal, not a deep learning need. Official ICC Academy Incoterms® 2020 Certificate: ~US $429 (course + exam). Take it in month 3–4, once compliance basics are underway.</div>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">F</span>International Logistics</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <ul class="plain">
+                <li><strong>Ocean:</strong> FCL vs. LCL, Master B/L vs. House B/L, demurrage vs. detention vs. free time, port charges.</li>
+                <li><strong>Air:</strong> AWB, chargeable vs. volumetric weight, carrier/consolidator relationships.</li>
+                <li><strong>Road/inland:</strong> FTL vs. LTL, drayage.</li>
+                <li><strong>Provider models:</strong> 3PL (execution outsourcing) vs. 4PL (managing multiple 3PLs/strategy).</li>
+                <li><strong>Management-level:</strong> carrier/freight procurement (RFQs, rate negotiation), TMS, warehousing &amp; network design.</li>
+              </ul>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">G</span>Supply Chain Management</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <ul class="plain">
+                <li>Demand planning &amp; forecast accuracy, supply planning, S&amp;OP.</li>
+                <li>Inventory management: safety stock, reorder point, inventory turnover.</li>
+                <li>Procurement &amp; supplier management, supplier risk and business continuity.</li>
+                <li>KPIs for management conversations: OTIF, fill rate, logistics cost as % of revenue, working capital tied up in inventory.</li>
+              </ul>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">H</span>Excel — Learning Progression</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <div class="table-wrap"><table>
+                <thead><tr><th>Level</th><th>Covers</th><th>Why it matters</th></tr></thead>
+                <tbody>
+                  <tr><td>Beginner</td><td>Formulas, formatting, basic charts, sorting/filtering</td><td>Baseline — assume already present</td></tr>
+                  <tr><td>Intermediate</td><td>XLOOKUP, INDEX/MATCH, SUMIFS/COUNTIFS, IFS, Pivot Tables, data validation</td><td>Directly useful for shipment/order tracking</td></tr>
+                  <tr><td>Advanced</td><td>Power Query, data modeling basics, dashboard layout</td><td>The level that actually differentiates a resume</td></tr>
+                  <tr><td>Expert</td><td>Power Pivot, DAX basics, light VBA</td><td>Optional — mainly if Power BI access is restricted</td></tr>
+                </tbody>
+              </table></div>
+              <p>Most useful specifically: XLOOKUP/INDEX-MATCH, SUMIFS/COUNTIFS, Pivot Tables, Power Query. VBA is optional and lower priority than Power BI.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">I</span>Power BI</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Core skills: Power Query (import/cleaning), data modeling (star schema), DAX (measures), dashboard/report design.</p>
+              <p>Example dashboards (also portfolio projects): Export Shipment KPI dashboard (on-time %, doc error rate, lead time by lane), Freight Cost dashboard (cost per shipment by carrier/lane/mode), Customer Order Performance dashboard (fill rate, cycle time by account).</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">J</span>ERP / SAP</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>You do not need to become a developer. Functional knowledge needed: <strong>SAP SD</strong> (order-to-cash), <strong>SAP MM</strong> (procurement), <strong>SAP TM</strong> (freight), and specifically <strong>SAP GTS</strong> — the module that automates compliance, customs, and preference management. SAP GTS is especially valuable for your background because it sits at the intersection of export compliance and the systems large multinationals run in production. Oracle Cloud SCM, Dynamics 365 SCM, and NetSuite are useful context, but SAP is the priority given the target employer profile.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">K/L</span>Finance &amp; Pricing/Commercial Skills</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Minimum working vocabulary: revenue, COGS, gross/net/contribution margin, landed cost, working capital, AR/AP, cash conversion cycle, payment terms, credit risk, FX/currency risk. Commercially: build a landed-cost model, understand how Incoterm choice shifts pricing, and speak to volume discounts, MOQ, and price escalation clauses. A finance-for-non-finance-managers course covers this in 15–20 hours.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">M/N</span>Negotiation &amp; Stakeholder Management</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Negotiation applies differently to customers (value/price/terms), freight forwarders/carriers (rate/service-level), suppliers (cost/terms), and internal stakeholders (priority/resources). At management level, this means owning escalations and SLA conversations proactively, running account reviews, and communicating forecast risk before it becomes a service failure.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">O</span>Process Improvement</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Lean/Six Sigma tools worth knowing: 5 Whys, Fishbone/Ishikawa diagrams, Pareto analysis, basic Root Cause Analysis — applied to documentation error rates or shipment delays. A <strong>Yellow or Green Belt</strong> (not Black Belt) is the right depth for this stage.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">P</span>Automation &amp; AI</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Practical, not developer-level: Power Automate or Excel/Power Query automation for repetitive document generation, AI-assisted drafting for reports/emails, and enough basic SQL to query a database. Full Python development is unnecessary; automation-oriented Python is optional and later-stage.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">Q</span>Project Management</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Useful concepts even without certification: scope, timeline, risk, stakeholder and change management. Is PMP worth it? <strong>Not in year 1.</strong> Valuable if you move toward leading ERP/GTS implementation (Path F) or transformation roles; for Paths A/B/E in years 1–2, the concepts matter more than the credential. Revisit in year 2–3 if the role becomes project-heavy.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span><span class="letter">R/S</span>Leadership &amp; Business Communication</span><span class="plus">+</span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Build deliberately: delegation, basic performance management/coaching, conflict resolution, goal-setting/KPI ownership — ideally practiced informally (owning a metric, mentoring a junior colleague) before a direct-report team exists.</p>
+              <div class="compare" style="margin-top:16px;">
+                <div class="box weak"><div class="label">Weak / operational</div>"Handled export documentation and coordinated shipments for U.S. customers."</div>
+                <div class="box strong"><div class="label">Strong / management-level</div>"Owned on-time shipment performance for a 40+ SKU U.S. account portfolio, reducing documentation errors by X% and cutting average freight cost per shipment by Y% through carrier renegotiation and process redesign."</div>
+              </div>
+              <p style="margin-top:14px;">The difference is not vocabulary — it is quantified ownership of an outcome.</p>
+            </div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section id="certs" style="background:var(--paper-dim);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 6</div>
+          <h2>Certification strategy</h2>
+          <p class="lede">Rule for this entire section: a certification is worth pursuing only after there's a project or work experience behind it.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Certification</th><th>Priority</th><th>Cost</th><th>Difficulty</th><th>Why / when</th></tr></thead>
+            <tbody>
+              <tr><td>Microsoft PL-300 (Power BI Data Analyst)</td><td><span class="tag tag--must">Do first</span></td><td>~US $165 exam (often 50% discount vouchers)</td><td>Low–Moderate</td><td>Fast, cheap, globally recognized, highest-leverage credential for the analytics layer of every path.</td></tr>
+              <tr><td>ICC Incoterms® 2020 Certificate</td><td><span class="tag tag--must">Do first / early</span></td><td>US $429 (course + exam)</td><td>Low</td><td>Only ICC-accredited option; fast credibility signal. Take once EAR/BIS basics are underway (~month 3–4).</td></tr>
+              <tr><td>ASCM CPIM</td><td><span class="tag tag--high">Do second (yr 1–2)</span></td><td>~US $785–$1,050/part + $750–$1,000 materials</td><td>Moderate–High</td><td>Right first ASCM credential if moving toward Path B — covers planning/inventory fundamentals.</td></tr>
+              <tr><td>ASCM CSCP</td><td><span class="tag tag--high">Do later (yr 2–3)</span></td><td>~US $1,970 all-in + ~$199/yr membership</td><td>High</td><td>Most globally recognized end-to-end SCM credential. ASCM cites a 10–17% pay premium vs. non-certified peers.</td></tr>
+              <tr><td>ASCM CLTD</td><td><span class="tag tag--optional">Optional</span></td><td>Comparable tier to CPIM</td><td>Moderate</td><td>Only if Path C becomes primary; skip if CSCP is planned — content overlaps.</td></tr>
+              <tr><td>SAP GTS / SD / MM training</td><td><span class="tag tag--optional">Later (yr 2–3)</span></td><td>Several hundred to a few thousand USD; no confirmed free official course</td><td>Moderate–High</td><td>Highest-value if employer sponsors it or assigns a live SAP/GTS project — don't self-fund before there's a project.</td></tr>
+              <tr><td>Lean Six Sigma Yellow/Green Belt</td><td><span class="tag tag--good">Good to have (yr 1–2)</span></td><td>Free–low cost; paid proctored ~US $100–$400</td><td>Low–Moderate</td><td>Credible process-improvement vocabulary. Green Belt is sufficient.</td></tr>
+              <tr><td>PMP</td><td><span class="tag tag--optional">Optional / later</span></td><td>US $400–$700 (members)</td><td>High</td><td>Only worth it if the role becomes project-heavy (e.g. leading an ERP/GTS rollout, Path F).</td></tr>
+              <tr><td>Generic/unaccredited "export management" certificates</td><td><span class="tag tag--skip">Don't waste money</span></td><td>Varies, often low but non-zero</td><td>—</td><td>Not recognized by hiring managers compared to BIS, ICC, ASCM, or Microsoft credentials.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin-top:14px;">Prices are representative, not guaranteed — providers periodically adjust pricing. Always confirm current pricing on the official page before paying.</p>
+      </div>
+    </section>
+
+    <!-- ============ FREE RESOURCES ============ -->
+    <section id="free-resources">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 7</div>
+          <h2>Free &amp; official learning resources</h2>
+          <p class="lede">Real, official/government resources. Government training pages change layout periodically — if a link has moved, search the provider's site directly.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Resource</th><th>Provider</th><th>Teaches</th><th>Free?</th><th>Link</th></tr></thead>
+            <tbody>
+              <tr><td>BIS Learn &amp; Support</td><td>U.S. Dept. of Commerce (BIS)</td><td>Introductory → in-depth EAR courses, seminars, decision tools</td><td>Free</td><td><a href="https://www.bis.gov/learn-support" target="_blank" rel="noopener">bis.gov/learn-support</a></td></tr>
+              <tr><td>BIS Training + "Quick Start Guide"</td><td>Bureau of Industry and Security</td><td>Introduction to BIS and the EAR</td><td>Free</td><td><a href="https://www.bis.gov/training" target="_blank" rel="noopener">bis.gov/training</a></td></tr>
+              <tr><td>BIS Upcoming Training Events</td><td>Bureau of Industry and Security</td><td>Live/online "Complying with U.S. Export Controls" seminars</td><td>Online often free; 2-day classroom ~US $300</td><td><a href="https://www.bis.gov/learn-support/training/upcoming-events" target="_blank" rel="noopener">bis.gov seminar schedule</a></td></tr>
+              <tr><td>Census Bureau — Foreign Trade Outreach &amp; Training</td><td>U.S. Census Bureau</td><td>AES/EEI filing, Foreign Trade Regulations, trade data literacy</td><td>Completely free</td><td><a href="https://www2.census.gov/programs-surveys/trade/outreach/index_outreach_acc.html" target="_blank" rel="noopener">census.gov trade outreach</a></td></tr>
+              <tr><td>ACE AESDirect</td><td>U.S. Census Bureau / CBP</td><td>Hands-on AES/EEI filing practice — the actual production system</td><td>Free to register &amp; use</td><td><a href="https://www.census.gov/aes" target="_blank" rel="noopener">census.gov/aes</a></td></tr>
+              <tr><td>ICC Academy — Incoterms® 2020 Certificate</td><td>International Chamber of Commerce</td><td>Official Incoterms 2020 rules, case studies</td><td>US $429</td><td><a href="https://academy.iccwbo.org/incoterms/certifications/incoterms-2020-certificate/" target="_blank" rel="noopener">academy.iccwbo.org</a></td></tr>
+              <tr><td>Microsoft Learn — PL-300 path</td><td>Microsoft</td><td>Power Query, data modeling, DAX, report design</td><td>Content free; exam ~US $165</td><td><a href="https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/" target="_blank" rel="noopener">learn.microsoft.com</a></td></tr>
+              <tr><td>ASCM Certifications &amp; Credentials hub</td><td>Association for Supply Chain Management</td><td>Official description of CPIM/CSCP/CLTD</td><td>Free to browse</td><td><a href="https://www.ascm.org/learning-development/certifications-credentials/" target="_blank" rel="noopener">ascm.org</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">trade.gov (International Trade Administration) and treasury.gov's OFAC sanctions pages are the correct official starting points for general export-assistance programs and sanctions guidance respectively — search each site directly for current listings.</div>
+      </div>
+    </section>
+
+    <!-- ============ COURSERA ============ -->
+    <section id="coursera" style="background:var(--paper-dim);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 8</div>
+          <h2>Coursera &amp; structured course picks</h2>
+          <p class="lede">Coursera lets you audit most video content free; a shareable certificate needs Coursera Plus (~US $399/yr) or per-course payment — Financial Aid is a real program, typically processed in ~15 days.</p>
+        </div>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Supply Chain Management Specialization</h3>
+            <p style="font-size:.85rem;color:var(--gold-deep);">Rutgers University · 4.7–4.8 rating · 2 months at 10 hrs/wk · Beginner</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Core Path B foundation: logistics, operations, planning, sourcing, strategy capstone.</p>
+          </div>
+          <div class="card">
+            <h3>Supply Chain Excellence Specialization</h3>
+            <p style="font-size:.85rem;color:var(--gold-deep);">Rutgers University · 4.7 rating · 5 months at 6 hrs/wk · Advanced</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Deeper dive — product/information/finance flows, ideal after the beginner specialization.</p>
+          </div>
+          <div class="card">
+            <h3>Supply Chain Analytics Specialization</h3>
+            <p style="font-size:.85rem;color:var(--gold-deep);">Rutgers University · Self-paced · Intermediate</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Direct Path E fit — data-driven supply chain problem solving.</p>
+          </div>
+          <div class="card">
+            <h3>Microsoft Power BI Data Analyst Professional Certificate</h3>
+            <p style="font-size:.85rem;color:var(--gold-deep);">Microsoft (via Coursera) · Self-paced · Beginner–Intermediate</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">Structured PL-300 prep with a 50% exam-fee discount voucher on completion.</p>
+          </div>
+          <div class="card">
+            <h3>Google Data Analytics Professional Certificate</h3>
+            <p style="font-size:.85rem;color:var(--gold-deep);">Google (via Coursera) · ~6 months at 10 hrs/wk · Beginner</p>
+            <p style="font-size:.92rem;color:var(--ink-soft);">General analytics foundation (SQL, spreadsheets, Tableau, R) — optional supplement to the Power BI path. ~US $147–$294 total, or $0 with financial aid.</p>
+          </div>
+        </div>
+        <div class="note">Recommended order: Supply Chain Management Specialization (months 5–6) → Microsoft PL-300 self-study, free, in parallel → Supply Chain Analytics Specialization in year 2. The Google certificate is optional.</div>
+      </div>
+    </section>
+
+    <!-- ============ YOUTUBE ============ -->
+    <section id="youtube">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 9</div>
+          <h2>YouTube &amp; free learning channels</h2>
+          <p class="lede">Individual video URLs go stale fast — search these reputable channel/series names directly on YouTube rather than following a static link.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Channel / series</th><th>Covers</th><th>Level</th></tr></thead>
+            <tbody>
+              <tr><td>U.S. Dept. of Commerce / BIS official videos</td><td>"Export Controls: A Quick Start Guide" + 6-part "Essentials of Export Controls" series</td><td>Beginner→Intermediate</td></tr>
+              <tr><td>U.S. Census Bureau official channel</td><td>AESDirect registration/use tutorials, Foreign Trade Regulations, ITN guidance</td><td>Beginner→Intermediate</td></tr>
+              <tr><td>"Guy in a Cube" (Power BI)</td><td>One of the most widely used Power BI/Power Query/DAX channels</td><td>Beginner→Advanced</td></tr>
+              <tr><td>Microsoft official Power BI / Learn channel</td><td>Feature walkthroughs, PL-300 exam-aligned content</td><td>Beginner→Advanced</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.9rem;color:var(--ink-soft);">For ASCM/CPIM/CSCP prep, SAP GTS walkthroughs, and Lean Six Sigma explainers: search the exact topic + "overview" or "explained," prioritizing official bodies or channels with visibly professional production.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROJECT PORTFOLIO ============ -->
+    <section id="projects" style="background:var(--paper-dim);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 10</div>
+          <h2>Practical project portfolio — 10 projects</h2>
+          <p class="lede">Use a simulated dataset if real company data is confidential. State this openly in interviews — it's a completely normal disclosure.</p>
+        </div>
+        <div class="proj-grid">
+          <div class="proj"><div class="pnum">Project 01</div><h4>Export Operations KPI Dashboard</h4>
+            <dl><dt>Objective</dt><dd>End-to-end visibility into shipment performance.</dd>
+            <dt>Tools</dt><dd>Power BI (or Excel + Power Query)</dd>
+            <dt>How</dt><dd>OTIF %, avg. lead time by lane, doc error rate, monthly trend view.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"This dashboard would let a manager spot a slipping lane before it becomes a customer escalation."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 02</div><h4>Freight Cost Optimization Model</h4>
+            <dl><dt>Objective</dt><dd>Reduce freight spend without hurting service.</dd>
+            <dt>Tools</dt><dd>Excel (Power Query + Pivot Tables)</dd>
+            <dt>How</dt><dd>Cost per kg/CBM by lane and carrier; flag lanes above benchmark.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Identified X% potential freight savings by consolidating volume on underused lanes."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 03</div><h4>Export Compliance Audit Checklist</h4>
+            <dl><dt>Objective</dt><dd>Demonstrate compliance-readiness thinking.</dd>
+            <dt>Tools</dt><dd>Word/Excel, EAR/BIS structure</dd>
+            <dt>How</dt><dd>Checklist covering classification, screening, licensing, recordkeeping.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Built an internal export-compliance audit checklist aligned to BIS's compliance program guidance."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 04</div><h4>Documentation Error Reduction Project</h4>
+            <dl><dt>Objective</dt><dd>Show root-cause and process-improvement thinking.</dd>
+            <dt>Tools</dt><dd>Excel, 5 Whys / Fishbone diagram</dd>
+            <dt>How</dt><dd>Categorize errors, run RCA, propose 3 process fixes with expected impact.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Reduced simulated documentation error rate by X% through root-cause analysis and a revised SOP."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 05</div><h4>Order-to-Invoice Process Map</h4>
+            <dl><dt>Objective</dt><dd>Show you can document and improve a process, not just execute it.</dd>
+            <dt>Tools</dt><dd>PowerPoint, Visio, or a free flowchart tool</dd>
+            <dt>How</dt><dd>Map every step quotation → cash, marking handoffs, delays, improvement points.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Documented and streamlined the order-to-cash process, cutting X handoff delays."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 06</div><h4>Power BI Supply Chain Dashboard</h4>
+            <dl><dt>Objective</dt><dd>Extend beyond exports into broader SCM metrics.</dd>
+            <dt>Tools</dt><dd>Power BI</dd>
+            <dt>How</dt><dd>Fill rate, inventory turnover, stockout-risk views.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Built a fill-rate and inventory-turnover dashboard simulating S&amp;OP-level reporting."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 07</div><h4>Export Process Automation</h4>
+            <dl><dt>Objective</dt><dd>Show automation, not just analytics.</dd>
+            <dt>Tools</dt><dd>Power Automate or Power Query refresh flow</dd>
+            <dt>How</dt><dd>Automate a recurring report or document-generation step.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Automated a recurring shipment status report, cutting manual reporting time by X hours/week."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 08</div><h4>Customer Performance Dashboard</h4>
+            <dl><dt>Objective</dt><dd>Show customer/account-level commercial thinking.</dd>
+            <dt>Tools</dt><dd>Power BI or Excel</dd>
+            <dt>How</dt><dd>Order volume, on-time %, margin, account health scoring by customer.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Built an account-health scorecard combining service and margin data for the top accounts."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 09</div><h4>Carrier Performance Dashboard</h4>
+            <dl><dt>Objective</dt><dd>Show vendor/carrier management rigor.</dd>
+            <dt>Tools</dt><dd>Power BI or Excel</dd>
+            <dt>How</dt><dd>Score and rank carriers on cost, reliability, and claims for a quarterly review.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Built a quarterly carrier scorecard used to prioritize renegotiation conversations."</dd></dl>
+          </div>
+          <div class="proj"><div class="pnum">Project 10</div><h4>Export Cost/Margin Analysis by Incoterm</h4>
+            <dl><dt>Objective</dt><dd>Tie Incoterms knowledge to commercial impact.</dd>
+            <dt>Tools</dt><dd>Excel</dd>
+            <dt>How</dt><dd>Model how landed cost/margin shift under EXW vs. FOB vs. CIF vs. DDP.</dd>
+            <dt>CV bullet</dt><dd class="bullet-quote">"Modeled the margin impact of Incoterm choice across a simulated order book."</dd></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12 MONTH ROADMAP ============ -->
+    <section id="roadmap12">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 11</div>
+          <h2>The 12-month learning roadmap</h2>
+          <p class="lede">Assumes ~5–10 hours/week.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-card"><div class="tl-dot"></div><div class="months">Mo 1–2</div><h4>Export Compliance Foundations</h4>
+            <p>EAR structure, BIS role, ECCN vs. EAR99, Commerce Country Chart, red flags, OFAC awareness.</p>
+            <p><strong>Project:</strong> #3 Compliance Checklist</p>
+            <div class="hrs">5–7 hrs/wk</div>
+          </div>
+          <div class="tl-card"><div class="tl-dot"></div><div class="months">Mo 3–4</div><h4>Trade + Logistics + Incoterms</h4>
+            <p>All 11 Incoterms rules, ocean/air freight mechanics, 3PL vs. 4PL, demurrage/detention.</p>
+            <p><strong>Project:</strong> #2 Freight Model, #10 Incoterm Margin · ICC cert at month 4</p>
+            <div class="hrs">6–8 hrs/wk</div>
+          </div>
+          <div class="tl-card"><div class="tl-dot"></div><div class="months">Mo 5–6</div><h4>Advanced Excel + Power BI</h4>
+            <p>XLOOKUP, SUMIFS/COUNTIFS, Pivot Tables, Power Query, data modeling &amp; DAX basics.</p>
+            <p><strong>Project:</strong> #1 KPI Dashboard, #6, #8 · PL-300 exam by end of month 6</p>
+            <div class="hrs">8–10 hrs/wk</div>
+          </div>
+          <div class="tl-card"><div class="tl-dot"></div><div class="months">Mo 7–8</div><h4>ERP + SAP SD/MM/GTS Concepts</h4>
+            <p>SAP SD order-to-cash, SAP MM procurement fundamentals, SAP GTS purpose &amp; architecture.</p>
+            <p><strong>Project:</strong> #5 Process Map annotated with SAP touchpoints</p>
+            <div class="hrs">5–7 hrs/wk</div>
+          </div>
+          <div class="tl-card"><div class="tl-dot"></div><div class="months">Mo 9–10</div><h4>Supply Chain + Finance + Pricing</h4>
+            <p>Demand/supply planning, S&amp;OP, inventory basics, landed cost, margin, FX risk, pricing.</p>
+            <p><strong>Project:</strong> #9 Carrier Dashboard, refine #10</p>
+            <div class="hrs">6–8 hrs/wk</div>
+          </div>
+          <div class="tl-card"><div class="tl-dot"></div><div class="months">Mo 11–12</div><h4>Leadership + Process + Automation</h4>
+            <p>Lean Six Sigma tools (5 Whys, Fishbone, Pareto, RCA), delegation/coaching, Power Automate.</p>
+            <p><strong>Project:</strong> #4 Error Reduction, #7 Process Automation</p>
+            <div class="hrs">6–8 hrs/wk</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2-5 YEAR PLAN ============ -->
+    <section id="plan25" style="background:var(--paper-dim);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 12</div>
+          <h2>2-year and 5-year career plan</h2>
+        </div>
+        <div class="yearplan">
+          <div class="yearblock">
+            <div class="yr">Year 2</div>
+            <div>
+              <ul class="plain" style="color:var(--ink-soft);">
+                <li>Pursue ASCM CPIM if Path B is confirmed as secondary track; otherwise deepen compliance credibility with real screening/classification ownership.</li>
+                <li>Take formal ownership of at least one KPI or process at your current employer — the single highest-leverage unpaid action available.</li>
+                <li>Start applying externally for Senior Export/Trade Operations or Global Trade Specialist roles using the repositioned CV and portfolio.</li>
+                <li>If an internal move to a compliance- or analytics-adjacent role is possible, prioritize it over an external move — it builds real, not simulated, experience.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="yearblock">
+            <div class="yr">Year 3–4</div>
+            <div>
+              <ul class="plain" style="color:var(--ink-soft);">
+                <li>Target Global Trade Compliance Manager, Supply Chain Manager, or International Logistics Manager titles.</li>
+                <li>Pursue ASCM CSCP once real planning/analytics exposure exists to apply it to.</li>
+                <li>If a live SAP/GTS project becomes available, lean into Path F — realistic now that compliance + analytics + ERP awareness are in place.</li>
+                <li>Begin informal people leadership (mentoring juniors, leading a small cross-functional initiative) even before an official title exists.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="yearblock">
+            <div class="yr">Year 5</div>
+            <div>
+              <ul class="plain" style="color:var(--ink-soft);">
+                <li>Realistic target: Senior Global Trade Manager, Supply Chain Manager (broad scope), or Global Trade Technology Manager, depending on the path leaned into most.</li>
+                <li>Director-level titles become realistic from year 5–7 onward — contingent on demonstrated P&amp;L-adjacent or team-leadership responsibility, not certifications alone.</li>
+                <li>By this point the certification stack, project portfolio, and demonstrated ownership should make you competitive for U.S.-company remote/hybrid roles at meaningfully higher India-based compensation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REMOTE FROM INDIA ============ -->
+    <section id="remote">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 13</div>
+          <h2>U.S. / remote career strategy from India</h2>
+        </div>
+        <h3>Which roles are realistically remote from India</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role type</th><th>Remote feasibility</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Export/trade operations, documentation</td><td><span class="tag tag--must">High</span> — already proven</td><td>Fully document- and communication-based</td></tr>
+              <tr><td>Global trade compliance</td><td><span class="tag tag--must">High</span></td><td>Regulatory research and system-based work</td></tr>
+              <tr><td>Supply chain analytics / Power BI reporting</td><td><span class="tag tag--must">Very High</span></td><td>Purely data- and systems-based</td></tr>
+              <tr><td>SAP GTS / trade technology (functional/consulting)</td><td><span class="tag tag--high">High</span></td><td>Common consulting delivery model is already distributed/remote</td></tr>
+              <tr><td>Supply/demand planning (S&amp;OP)</td><td><span class="tag tag--good">Moderate–High</span></td><td>Remote-friendly but benefits from time-zone overlap with plants/suppliers</td></tr>
+              <tr><td>Warehouse/plant-level logistics management</td><td><span class="tag tag--skip">Low</span></td><td>Inherently requires physical facility presence</td></tr>
+              <tr><td>Director/Head-level roles with budget authority</td><td><span class="tag tag--optional">Low–Moderate</span></td><td>Often expect at least periodic on-site presence or a regional base</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:40px;">Employment structures</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Structure</th><th>What it means practically</th></tr></thead>
+            <tbody>
+              <tr><td>Direct India-entity employee</td><td>Full local benefits, most stable, only available if employer has an India legal entity.</td></tr>
+              <tr><td>Employer of Record (EOR) — e.g. Deel, Remote.com, Multiplier</td><td>Lets a U.S. company legally employ you in India without its own entity — an increasingly common route.</td></tr>
+              <tr><td>Independent contractor / consultant</td><td>More flexible for the employer, less job security, no statutory benefits — common in SAP GTS consulting.</td></tr>
+              <tr><td>Local India payroll via staffing/BPO partner</td><td>Common for GBS setups; pay benchmarked to India market rates, not U.S. rates.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">Compensation reality: India-based remote roles serving U.S. companies are almost always localized to India market rates (with a specialization/English-communication premium), not paid at U.S. salary levels. The U.S. figures in the Salary section describe pay for people physically employed in the U.S. — read them as a ceiling/benchmark of the role's worth, not a realistic India take-home number.</div>
+
+        <h3 style="margin-top:30px;">What makes a candidate attractive to U.S. companies</h3>
+        <ul class="plain" style="color:var(--ink-soft);">
+          <li>Demonstrated ability to work U.S. business-hour overlap and communicate directly with U.S. stakeholders (already in place).</li>
+          <li>Compliance literacy — U.S. companies are risk-averse about export control violations and pay a premium for people who reduce that risk.</li>
+          <li>System fluency (SAP, Power BI) that lets you plug into existing infrastructure with minimal ramp-up.</li>
+          <li>A portfolio that proves capability beyond what a resume line claims.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ JOB TITLES ============ -->
+    <section id="titles" style="background:var(--paper-dim);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 14</div>
+          <h2>Job titles to target</h2>
+        </div>
+        <div class="grid cols-3">
+          <div class="card">
+            <span class="stamp">Now</span>
+            <ul class="plain" style="margin-top:14px;">
+              <li>Senior Export Executive / Sr. Export Operations Executive</li>
+              <li>Export Operations Manager (lateral move)</li>
+              <li>Trade Operations Specialist</li>
+              <li>International Logistics Coordinator/Executive</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="stamp">6–12 months</span>
+            <ul class="plain" style="margin-top:14px;">
+              <li>Global Trade Specialist</li>
+              <li>Trade Compliance Specialist / Export Compliance Specialist</li>
+              <li>Logistics Manager</li>
+              <li>Supply Chain Analyst</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="stamp">2–5+ years</span>
+            <ul class="plain" style="margin-top:14px;">
+              <li>Global Trade Compliance Manager</li>
+              <li>Senior Global Trade Manager</li>
+              <li>Supply Chain Manager / International SCM</li>
+              <li>Global Logistics Manager</li>
+              <li>Supply Chain Transformation Manager</li>
+              <li>Global Trade Technology Manager (Path F)</li>
+              <li>Director-level (year 5–7, with P&amp;L/team ownership)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CV/LINKEDIN ============ -->
+    <section id="cv">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 15</div>
+          <h2>CV &amp; LinkedIn repositioning</h2>
+          <p class="lede">Principle: reposition, don't exaggerate. Every claim should map to something you can actually speak to in an interview.</p>
+        </div>
+        <div class="compare">
+          <div class="box weak">
+            <div class="label">Weak positioning (default)</div>
+            "Export Operations Manager with 5 years of experience handling export documentation and shipments."
+          </div>
+          <div class="box strong">
+            <div class="label">Strong positioning (recommended)</div>
+            "International Trade &amp; Export Operations professional with 5 years of U.S.-market experience across end-to-end order-to-cash, export compliance, international logistics, customer operations, process optimization, and supply-chain analytics."
+          </div>
+        </div>
+        <div class="note">Only add "export compliance" and "supply-chain analytics" to the headline once real learning/projects back them up (roughly month 3–6), not on day one.</div>
+
+        <div class="grid cols-2" style="margin-top:30px;">
+          <div class="card">
+            <h3>Recommended LinkedIn headline</h3>
+            <p style="font-size:.94rem;color:var(--ink-soft);">International Trade &amp; Export Operations | U.S. Export Compliance &amp; Order-to-Cash | Building toward Global Trade &amp; Supply Chain Management</p>
+          </div>
+          <div class="card">
+            <h3>Core skills keywords (ATS)</h3>
+            <p style="font-size:.94rem;color:var(--ink-soft);">Export Operations · Order-to-Cash · Export Documentation · Incoterms 2020 · U.S. Export Compliance (EAR/BIS) · Freight Forwarder Coordination · International Logistics · Customer Operations · Process Improvement · Power BI · Advanced Excel · Supply Chain Fundamentals</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:34px;">Example achievement bullets (fill in real numbers)</h3>
+        <ul class="plain" style="color:var(--ink-soft);">
+          <li>Managed end-to-end order-to-cash for a portfolio of [X] U.S.-based accounts, maintaining [X]% on-time documentation accuracy.</li>
+          <li>Coordinated with [X] freight forwarders/carriers across [X] trade lanes, reducing average shipment lead time by [X]%.</li>
+          <li>Built an internal export-compliance checklist and screening awareness process, reducing classification-related queries by [X]%.</li>
+          <li>Designed a Power BI dashboard tracking shipment KPIs (OTIF, documentation error rate), adopted for [team/manager] reporting.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SALARY ============ -->
+    <section id="salary" style="background:var(--paper-dim);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 16</div>
+          <h2>Salary &amp; career growth data</h2>
+          <p class="lede">U.S. salary data (people physically employed in the U.S.), sourced from Glassdoor, ZipRecruiter, PayScale, Comparably, and Salary.com (2026). Sources disagree by a wide margin — the ranges are shown deliberately, not a single number. India-based remote compensation for the same roles is realistically localized and significantly lower, though it typically carries a premium over a purely India-market role.</p>
+        </div>
+
+        <div class="chart-card">
+          <canvas id="salaryChart" height="130"></canvas>
+        </div>
+
+        <div class="table-wrap" style="margin-top:24px;">
+          <table>
+            <thead><tr><th>Role</th><th>U.S. salary (avg / range, 2026)</th></tr></thead>
+            <tbody>
+              <tr><td>Supply Chain Manager</td><td>$95,934–$145,010 avg (range across sources ~$64K–$229K)</td></tr>
+              <tr><td>Director, Supply Chain Management</td><td>$142,454 avg (entry-level directors from ~$83K, senior much higher)</td></tr>
+              <tr><td>Trade Compliance Manager</td><td>$135,692 avg (range $108,721–$171,739; up to $210,809 top earners)</td></tr>
+              <tr><td>Global Trade Compliance Manager</td><td>$93,940–$149,132 avg depending on source (top earners to ~$245,491)</td></tr>
+              <tr><td>International Trade Compliance Manager</td><td>$127,943 avg (range $97,868–$169,466)</td></tr>
+              <tr><td>Director, Global Trade Compliance</td><td>$293,967 avg (range $226,161–$390,231; top earners to ~$496,599)</td></tr>
+              <tr><td>Global Compliance Manager (broader, not trade-specific)</td><td>$203,381 avg (range $160,616–$261,269)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:40px;">Career progression (India-relative, directional only)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Current role</th><th>Next role</th><th>Required skills to unlock</th><th>Total experience</th><th>Directional movement</th></tr></thead>
+            <tbody>
+              <tr><td>Export Operations Manager</td><td>Senior Export/Trade Operations</td><td>Domain depth, first compliance exposure</td><td>5–6 yrs</td><td>Moderate India-market improvement</td></tr>
+              <tr><td>Senior Export/Trade Operations</td><td>Global Trade Specialist / Trade Compliance Specialist</td><td>EAR/BIS, ICC Incoterms cert, Power BI</td><td>6–7 yrs</td><td>Meaningful step up — first real inflection point</td></tr>
+              <tr><td>Global Trade Specialist</td><td>Global Trade Compliance Manager / Supply Chain Manager</td><td>ASCM CPIM/CSCP, demonstrated KPI/process ownership</td><td>8–10 yrs</td><td>Strong step up — management inflection point</td></tr>
+              <tr><td>Global Trade Compliance Manager</td><td>Senior Manager / Director, Global Trade or Supply Chain</td><td>Team/budget ownership, cross-border program leadership</td><td>12–15 yrs</td><td>Largest single jump — director-level figures are 1.5–2x manager-level</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">This report will not invent an India-specific rupee figure for each role, since no reliable, verifiable India-specific remote-compensation dataset for this exact combination was found. Treat the U.S. figures as a ceiling/benchmark and negotiate from the specialization value described above — not from a fabricated number.</div>
+      </div>
+    </section>
+
+    <!-- ============ MISTAKES ============ -->
+    <section id="mistakes">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 17</div>
+          <h2>Mistakes to avoid</h2>
+        </div>
+        <div class="mistakes">
+          <div class="m-item"><div class="x">✕</div><p>Collecting certificates without practical skills behind them.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Learning too many unrelated technologies at once — sequencing beats breadth.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Remaining only in documentation work instead of volunteering for compliance/analytics exposure.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Ignoring compliance — the single highest-leverage gap identified.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Ignoring analytics — every path now assumes basic Power BI fluency as table stakes.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Ignoring ERP exposure — even awareness-level SAP knowledge differentiates a candidate.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Ignoring finance — management conversations are conducted in margin/cost/working-capital language.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Ignoring leadership — technical skill without any leadership signal caps out below Director level.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Learning outdated software or chasing tools with no employer demand.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Paying for low-value, unaccredited certificates.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Applying only for generic "export executive" roles once the skill stack has moved beyond that level.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Not documenting measurable achievements — "handled shipments" is forgettable; "reduced lead time by 12%" is not.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Not building projects — a resume claim beats nothing, but a project beats a resume claim every time in an interview.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Not improving communication — it's a trainable skill, not a personality trait.</p></div>
+          <div class="m-item"><div class="x">✕</div><p>Not understanding business impact — every skill should eventually read as "this saved/earned/protected the business X."</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIORITY MATRIX ============ -->
+    <section id="matrix" style="background:var(--paper-dim);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 18</div>
+          <h2>Final priority matrix</h2>
+        </div>
+        <div class="legend">
+          <div class="li"><span class="dot" style="background:var(--rust);"></span>Must learn</div>
+          <div class="li"><span class="dot" style="background:var(--gold-deep);"></span>High priority</div>
+          <div class="li"><span class="dot" style="background:var(--sage);"></span>Good to have</div>
+          <div class="li"><span class="dot" style="background:#7C7259;"></span>Optional / later</div>
+          <div class="li"><span class="dot" style="background:#9C9284;"></span>Skip</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Skill / course / certification</th><th>Priority</th><th>When</th><th>Time</th><th>Cost</th><th>Career impact</th></tr></thead>
+            <tbody>
+              <tr><td>U.S. Export Compliance (EAR/BIS/screening)</td><td><span class="tag tag--must">Must learn</span></td><td>Months 1–2</td><td>40–60 hrs</td><td>Free</td><td>Unlocks Global Trade / Trade Compliance titles</td></tr>
+              <tr><td>Incoterms 2020 + ICC Certificate</td><td><span class="tag tag--high">High</span></td><td>Months 3–4</td><td>20–30 hrs</td><td>~US $429</td><td>Sharpens pricing/commercial conversations</td></tr>
+              <tr><td>Advanced Excel (XLOOKUP, Power Query, Pivots)</td><td><span class="tag tag--must">Must learn</span></td><td>Months 5–6</td><td>20–30 hrs</td><td>Free</td><td>Enables every dashboard project</td></tr>
+              <tr><td>Power BI + PL-300</td><td><span class="tag tag--must">Must learn</span></td><td>Months 5–6</td><td>40–60 hrs</td><td>Free content, ~US $165 exam</td><td>Highest-leverage single credential in this report</td></tr>
+              <tr><td>SAP SD/MM/GTS functional awareness</td><td><span class="tag tag--high">High</span></td><td>Months 7–8</td><td>20–30 hrs (awareness)</td><td>Free awareness; paid for real training</td><td>Enables Path F later</td></tr>
+              <tr><td>Supply Chain fundamentals (Rutgers)</td><td><span class="tag tag--high">High</span></td><td>Months 9–10</td><td>40–60 hrs</td><td>Free to audit; ~$49–79/mo for cert</td><td>Opens Path B</td></tr>
+              <tr><td>Finance / pricing literacy</td><td><span class="tag tag--high">High</span></td><td>Months 9–10</td><td>15–20 hrs</td><td>Free–low cost</td><td>Signals management-readiness</td></tr>
+              <tr><td>ASCM CPIM</td><td><span class="tag tag--good">Good to have</span></td><td>Year 2</td><td>80–120 hrs</td><td>~US $785–$1,050 + materials</td><td>Strong resume signal for Path B</td></tr>
+              <tr><td>Lean Six Sigma Green Belt</td><td><span class="tag tag--good">Good to have</span></td><td>Months 11–12</td><td>30–40 hrs</td><td>Low–moderate</td><td>Supports RCA-based projects</td></tr>
+              <tr><td>ASCM CSCP</td><td><span class="tag tag--optional">Optional / later</span></td><td>Year 2–3</td><td>100+ hrs</td><td>~US $1,970 all-in</td><td>Premium signal for Supply Chain Manager+ roles</td></tr>
+              <tr><td>PMP</td><td><span class="tag tag--optional">Optional / later</span></td><td>Year 2–3</td><td>60–80 hrs</td><td>~US $400–$700</td><td>Relevant mainly for Path F / transformation roles</td></tr>
+              <tr><td>Deep programming / full Python development</td><td><span class="tag tag--optional">Optional / later</span></td><td>Not scheduled</td><td>—</td><td>—</td><td>Low incremental value vs. time cost</td></tr>
+              <tr><td>Generic/unaccredited export certificates</td><td><span class="tag tag--skip">Skip</span></td><td>Never</td><td>—</td><td>—</td><td>Replace with the ranked certification list</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE ONE PLAN ============ -->
+    <section id="plan">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Section 19</div>
+          <h2>The single optimized plan — "if I were him"</h2>
+          <p class="lede">One strategy, not a menu of choices. The exact sequence to follow with 5–10 hours/week and a goal of reaching senior management within 8–10 years while maximizing income along the way.</p>
+        </div>
+        <div class="qa">
+          <div class="qa-row"><div class="q">What to learn first</div><div class="a">U.S. export compliance (EAR/BIS) — it's free, it's the biggest gap, and it's the fastest route to a higher title within the same domain.</div></div>
+          <div class="qa-row"><div class="q">What to ignore</div><div class="a">PMP, deep Python/programming, CLTD (redundant with CSCP if SCM is the direction), and any unaccredited "export management" certificate.</div></div>
+          <div class="qa-row"><div class="q">Certification order</div><div class="a">ICC Incoterms 2020 Certificate (month 3–4) → Microsoft PL-300 (month 5–6) → ASCM CPIM (year 2) → ASCM CSCP (year 2–3, only after real SCM exposure).</div></div>
+          <div class="qa-row"><div class="q">YouTube resources</div><div class="a">Official BIS export-control video series, official Census Bureau AES/EEI tutorials, "Guy in a Cube," and Microsoft's own Power BI channel — search by name.</div></div>
+          <div class="qa-row"><div class="q">Coursera courses</div><div class="a">Rutgers Supply Chain Management Specialization (months 9–10), applying for Financial Aid if the subscription cost is a barrier.</div></div>
+          <div class="qa-row"><div class="q">Free certifications</div><div class="a">None prioritized — better to spend limited certificate budget on PL-300/ICC/ASCM than collect several lower-value free ones.</div></div>
+          <div class="qa-row"><div class="q">Software, in order</div><div class="a">Advanced Excel → Power BI → SAP functional awareness (SD/MM/GTS) — never simultaneously.</div></div>
+          <div class="qa-row"><div class="q">Project build order</div><div class="a">KPI Dashboard → Compliance Checklist → Freight Cost Model → Incoterm Margin Analysis → remaining six as time allows across months 5–12.</div></div>
+          <div class="qa-row"><div class="q">First job move</div><div class="a">A lateral move to Senior Export/Trade Operations or Global Trade Specialist at a larger multinational or a U.S. company's India GBS/GCC center — to get closer to compliance and systems exposure, not a title jump for its own sake.</div></div>
+          <div class="qa-row"><div class="q">When to change jobs</div><div class="a">As soon as the current employer offers zero path to compliance/analytics ownership, and the first 6 months of the roadmap are complete and demonstrable — typically month 6–9, not before there's something real to show.</div></div>
+          <div class="qa-row"><div class="q">Target after 1 year</div><div class="a">Global Trade Specialist or Trade Compliance Specialist title, with Incoterms + PL-300 credentials and 3–4 completed portfolio projects.</div></div>
+          <div class="qa-row"><div class="q">Target after 3 years</div><div class="a">Global Trade Compliance Manager or Supply Chain Manager, with CPIM (CSCP in progress or complete), real KPI/process ownership, ideally one live ERP/GTS project.</div></div>
+          <div class="qa-row"><div class="q">Target after 5 years</div><div class="a">Senior Global Trade Manager / Supply Chain Manager with team or budget-adjacent responsibility, positioned for Director-level roles by year 7–10, remote/hybrid for a U.S.-based or multinational employer at meaningfully improved India-based compensation.</div></div>
+        </div>
+
+        <div class="bottom-line">
+          <div class="eyebrow">Bottom line</div>
+          <p>Your five years are a genuine asset, not a plateau to escape from. The plan is to keep the domain — export/trade — and add three layers on top of it: compliance, data/systems, and leadership vocabulary, in that order, each backed by a real project, so that every certification and course converts into something you can actually demonstrate rather than just list.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  Career Development Blueprint · Prepared for personal career planning · Verify current pricing and availability before enrolling in any paid program.
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const tocNav = document.getElementById('tocNav');
+  if(navToggle){
+    navToggle.addEventListener('click', ()=> tocNav.classList.toggle('open'));
+    tocNav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=> tocNav.classList.remove('open')));
+  }
+
+  // accordion
+  document.querySelectorAll('.acc-head').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+  // open first accordion item by default
+  const firstAcc = document.querySelector('.acc-item');
+  if(firstAcc) firstAcc.classList.add('open');
+
+  // active link highlight
+  const links = Array.from(document.querySelectorAll('nav.toc a'));
+  const sections = links.map(l=>document.querySelector(l.getAttribute('href')));
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id = '#' + entry.target.id;
+        links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')===id));
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s=>{ if(s) io.observe(s); });
+
+  // salary chart
+  const ctx = document.getElementById('salaryChart');
+  if(ctx && window.Chart){
+    const labels = [
+      'Supply Chain Manager',
+      'Director, Supply Chain Mgmt',
+      'Trade Compliance Manager',
+      'Global Trade Compliance Mgr',
+      "Int'l Trade Compliance Mgr",
+      'Global Compliance Manager',
+      'Director, Global Trade Compliance'
+    ];
+    const ranges = [
+      [64000,229000],
+      [83000,142454],
+      [108721,171739],
+      [93940,149132],
+      [97868,169466],
+      [160616,261269],
+      [226161,390231]
+    ];
+    new Chart(ctx, {
+      type:'bar',
+      data:{
+        labels: labels,
+        datasets:[{
+          label:'Typical U.S. salary range (USD)',
+          data: ranges,
+          backgroundColor:'rgba(173,123,46,0.55)',
+          borderColor:'#8A5F1F',
+          borderWidth:1,
+          borderRadius:2,
+          barThickness:22
+        }]
+      },
+      options:{
+        indexAxis:'y',
+        responsive:true,
+        plugins:{
+          legend:{display:false},
+          tooltip:{
+            callbacks:{
+              label: (item)=> '$'+item.raw[0].toLocaleString()+' – $'+item.raw[1].toLocaleString()
+            }
+          }
+        },
+        scales:{
+          x:{
+            ticks:{ callback:(v)=> '$'+(v/1000)+'K' },
+            grid:{ color:'#DCD0AF' }
+          },
+          y:{ grid:{ display:false } }
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
